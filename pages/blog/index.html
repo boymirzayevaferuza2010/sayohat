@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Blog</h1>
+      <div class="card-grid" id="blog-grid"></div>
+    </div>
+  </section>
+  <script src="../../js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('blog-grid').innerHTML = blogs.map(b => `
+        <div class="card">
+          <img src="${b.image}" alt="${b.title.uz}">
+          <div class="card-body">
+            <h3>${b.title.uz}</h3>
+            <p>${b.excerpt}</p>
+            <p style="color:#888;">${b.date}</p>
+            <a href="detail.html?id=${b.id}" class="btn btn-primary">O'qish</a>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

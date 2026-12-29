@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xarita — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>#map { height: 500px; border-radius: 16px; }</style>
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1>Interaktiv xarita</h1>
+      <div id="map"></div>
+    </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const map = L.map('map').setView([41.3, 69.2], 6);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      // Sample markers
+      L.marker([39.65, 66.97]).addTo(map).bindPopup('Samarqand');
+      L.marker([39.77, 64.42]).addTo(map).bindPopup('Buxoro');
+      L.marker([41.38, 60.36]).addTo(map).bindPopup('Xiva');
+      L.marker([41.3, 69.2]).addTo(map).bindPopup('Toshkent');
+    });
+  </script>
+</body>
+</html>

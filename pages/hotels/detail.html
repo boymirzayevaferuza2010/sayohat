@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehmonxona — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a>
+      <a href="index.html" class="btn btn-outline">Orqaga</a>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container" id="hotel-detail"></div>
+  </section>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = parseInt(new URLSearchParams(location.search).get('id'));
+      const hotel = hotels.find(h => h.id === id);
+      const dest = destinations.find(d => d.id === hotel?.destinationId);
+      document.getElementById('hotel-detail').innerHTML = hotel ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+          <img src="${hotel.image}" style="width:100%;border-radius:16px;">
+          <div>
+            <h1>${hotel.name}</h1>
+            <p>Joylashuv: ${dest?.name.uz || ''}</p>
+            <p class="price" style="font-size:1.5rem;">${formatPrice(hotel.price)} / kecha</p>
+            <p>⭐ ${hotel.rating}</p>
+            <h3>Qulayliklar</h3>
+            <ul>${hotel.amenities.map(a => `<li>${a}</li>`).join('')}</ul>
+            <button class="btn btn-primary" style="margin-top:1rem;">Bron qilish (demo)</button>
+          </div>
+        </div>
+      ` : '<p>Topilmadi</p>';
+    });
+  </script>
+</body>
+</html>

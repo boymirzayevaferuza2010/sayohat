@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sevimlilar — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1>Sevimlilar</h1>
+      <div id="favorites-list"></div>
+    </div>
+  </section>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const favs = Storage.getFavorites();
+      document.getElementById('favorites-list').innerHTML = favs.length ? favs.map(f => `<div class="card" style="margin:1rem 0;"><div class="card-body"><h3>${f.name || 'Joy'}</h3><p>Turi: ${f.type}</p></div></div>`).join('') : '<p>Sevimlilar ro\'yxati bo\'sh</p>';
+    });
+  </script>
+</body>
+</html>

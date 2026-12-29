@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Milliy taomlar — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Milliy taomlar</h1>
+      <div class="card-grid" id="food-grid"></div>
+    </div>
+  </section>
+  <script src="../js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('food-grid').innerHTML = foods.map(f => `
+        <div class="card">
+          <img src="${f.image}" alt="${f.name.uz}">
+          <div class="card-body">
+            <h3>${f.name.uz}</h3>
+            <p>${f.description.uz}</p>
+            <p>Hudud: ${f.region}</p>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

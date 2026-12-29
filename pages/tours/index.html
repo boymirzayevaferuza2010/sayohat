@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayohat turlari — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Bosh</a></li>
+        <li><a href="../destinations/index.html">Yo'nalishlar</a></li>
+        <li><a href="../hotels/index.html">Mehmonxonalar</a></li>
+        <li><a href="index.html">Turlar</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Tayyor sayohat turlari</h1>
+      <div class="card-grid" id="tours-grid"></div>
+    </div>
+  </section>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('tours-grid').innerHTML = tours.map(t => `
+        <div class="card">
+          <img src="${t.image}" alt="${t.title.uz}">
+          <div class="card-body">
+            <h3>${t.title.uz}</h3>
+            <p>${t.duration} kun</p>
+            <p class="price">${formatPrice(t.price)}</p>
+            <p>Turi: ${t.type}</p>
+            <a href="detail.html?id=${t.id}" class="btn btn-primary">Dastur</a>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

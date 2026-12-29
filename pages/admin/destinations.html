@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yo'nalishlar boshqaruvi — Admin</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="dashboard.html" class="logo">Admin</a> <a href="dashboard.html" class="btn btn-outline">Orqaga</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1>Yo'nalishlarni boshqarish</h1>
+      <p>Demo: ma'lumotlar data.js da. Keyinchalik LocalStorage orqali CRUD qo'shiladi.</p>
+      <div class="card-grid" id="admin-dest"></div>
+    </div>
+  </section>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script>
+    if (!Auth.isAdmin()) location.href = '../user/login.html';
+    document.getElementById('admin-dest').innerHTML = destinations.map(d => `
+      <div class="card"><div class="card-body">
+        <h3>${d.name.uz}</h3>
+        <button class="btn btn-outline">Tahrirlash</button>
+        <button class="btn btn-outline" style="background:#dc3545;color:white;">O'chirish</button>
+      </div></div>
+    `).join('');
+  </script>
+</body>
+</html>

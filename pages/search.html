@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qidiruv — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1>Qidiruv natijalari</h1>
+      <p>Qidiruv demo rejimida. Barcha yo'nalishlar va mehmonxonalar ko'rsatiladi.</p>
+      <div class="card-grid" id="search-results"></div>
+    </div>
+  </section>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const all = [...destinations.map(d => ({...d, type:'destination'})), ...hotels.map(h => ({...h, type:'hotel', name:{uz:h.name}}))];
+      document.getElementById('search-results').innerHTML = all.slice(0,6).map(item => `
+        <div class="card"><div class="card-body"><h3>${item.name?.uz || item.name}</h3><p>${item.type}</p></div></div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

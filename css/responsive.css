@@ -1,0 +1,11 @@
+/* responsive.css - Additional responsive styles */
+@media (max-width: 1024px) {
+  .container { padding: 0 15px; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 4rem 0; }
+  .hero h1 { font-size: 2rem; }
+  .search-box { flex-direction: column; border-radius: 16px; }
+  .search-box input, .search-box button { border-radius: 8px; width: 100%; }
+}

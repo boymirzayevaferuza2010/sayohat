@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a>
+      <button onclick="Auth.logout()" class="btn btn-outline">Chiqish</button>
+    </div>
+  </nav>
+  <section class="section">
+    <div class="container">
+      <h1>Mening profilim</h1>
+      <div id="profile-info"></div>
+      <h2 style="margin-top:2rem;">Mening rejalarim</h2>
+      <div id="my-plans"></div>
+      <h2 style="margin-top:2rem;">Sevimlilar</h2>
+      <div id="my-favorites"></div>
+    </div>
+  </section>
+  <script src="../../js/storage.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.getCurrentUser();
+      if (!user) { location.href = 'login.html'; return; }
+      document.getElementById('profile-info').innerHTML = `
+        <p><strong>Ism:</strong> ${user.name}</p>
+        <p><strong>Email:</strong> ${user.email}</p>
+        <p><strong>Rol:</strong> ${user.role}</p>
+      `;
+      const plans = Storage.getPlans();
+      document.getElementById('my-plans').innerHTML = plans.length ? plans.map(p => `
+        <div class="card" style="margin-bottom:1rem;"><div class="card-body">
+          <h3>${p.places.map(pl => pl.name).join(', ') || 'Reja'}</h3>
+          <p>Budjet: ${formatPrice(p.budget || 0)}</p>
+          <p>Kunlar: ${p.days}</p>
+        </div></div>
+      `).join('') : '<p>Hali reja yo\'q</p>';
+      const favs = Storage.getFavorites();
+      document.getElementById('my-favorites').innerHTML = favs.length ? favs.map(f => `<div class="place-item">${f.name || f.type}</div>`).join('') : '<p>Sevimlilar yo\'q</p>';
+    });
+  </script>
+</body>
+</html>

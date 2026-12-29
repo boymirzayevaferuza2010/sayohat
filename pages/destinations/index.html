@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayohat joylari — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Bosh sahifa</a></li>
+        <li><a href="index.html">Sayohat joylari</a></li>
+        <li><a href="../hotels/index.html">Mehmonxonalar</a></li>
+        <li><a href="../tours/index.html">Turlar</a></li>
+        <li><a href="../planner.html">Rejalashtirish</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        <a href="../user/login.html" class="btn btn-outline">Kirish</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Barcha yo'nalishlar</h1>
+      <div class="card-grid" id="all-destinations"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="copyright">&copy; 2025 SAYOHAT.UZ</div>
+    </div>
+  </footer>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/storage.js"></script>
+  <script src="../../js/translations.js"></script>
+  <script src="../../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('all-destinations');
+      grid.innerHTML = destinations.map(d => `
+        <div class="card">
+          <img src="${d.image}" alt="${d.name.uz}">
+          <div class="card-body">
+            <button class="fav-btn" data-id="${d.id}" data-type="destination" onclick="toggleFavorite({id:${d.id},type:'destination',name:'${d.name.uz}'})">🤍</button>
+            <h3>${d.name.uz}</h3>
+            <p>${d.description.uz}</p>
+            <p>⭐ ${d.rating}</p>
+            <a href="detail.html?id=${d.id}" class="btn btn-primary">Batafsil</a>
+          </div>
+        </div>
+      `).join('');
+      updateFavoriteButtons();
+    });
+  </script>
+</body>
+</html>

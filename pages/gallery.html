@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galereya — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1rem; } .gallery img { width:100%; height:200px; object-fit:cover; border-radius:12px; cursor:pointer; transition:0.3s; } .gallery img:hover { transform:scale(1.05); }</style>
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section">
+    <div class="container">
+      <h1>Galereya</h1>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+  <script src="../js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const imgs = destinations.map(d => d.image).concat(hotels.map(h => h.image));
+      document.getElementById('gallery').innerHTML = imgs.map(src => `<img src="${src}" alt="Sayohat" onclick="window.open(this.src)">`).join('');
+    });
+  </script>
+</body>
+</html>

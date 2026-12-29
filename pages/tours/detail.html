@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tur — SAYOHAT.UZ</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a href="../../index.html" class="logo">SAYO<span>HAT</span>.UZ</a></div></nav>
+  <section class="section"><div class="container" id="tour-detail"></div></section>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = parseInt(new URLSearchParams(location.search).get('id'));
+      const tour = tours.find(t => t.id === id);
+      document.getElementById('tour-detail').innerHTML = tour ? `
+        <img src="${tour.image}" style="width:100%;max-height:400px;object-fit:cover;border-radius:16px;">
+        <h1>${tour.title.uz}</h1>
+        <p>Davomiyligi: ${tour.duration} kun</p>
+        <p class="price">${formatPrice(tour.price)}</p>
+        <h3>Dastur (namuna)</h3>
+        <ul>
+          <li>1-kun: Kelish va shahar sayri</li>
+          <li>2-kun: Tarixiy maskanlar</li>
+          <li>3-kun: Mahalliy taomlar va bozor</li>
+        </ul>
+        <button class="btn btn-primary">Turga yozilish (demo)</button>
+      ` : '<p>Topilmadi</p>';
+    });
+  </script>
+</body>
+</html>
